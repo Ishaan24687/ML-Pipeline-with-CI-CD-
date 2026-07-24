@@ -18,3 +18,9 @@ dev = [
     "pytest>=9.1.1",
     "ruff>=0.16.0",
 ]
+
+[tool.pytest.ini_options]
+# No [build-system], so the package isn't installed into the venv; put the
+# repo root on sys.path so `from newsclf import ...` resolves under `uv run pytest`.
+pythonpath = ["."]
+testpaths = ["tests"]

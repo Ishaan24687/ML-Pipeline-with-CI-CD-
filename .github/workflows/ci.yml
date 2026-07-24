@@ -1,0 +1,14 @@
+name: ci
+on: [push, pull_request]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      - run: uv sync
+      - run: uv run ruff check .
+      - run: uv run pytest tests/test_data.py -q
+      - run: uv run python -m newsclf.train
+      - run: uv run pytest tests/test_model.py -q
+      - run: uv run python -m newsclf.evaluate   # the gate blocks a bad merge
