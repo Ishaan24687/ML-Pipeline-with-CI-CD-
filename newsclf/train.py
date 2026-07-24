@@ -1,3 +1,5 @@
+import os
+
 import joblib
 import mlflow
 from sklearn.feature_extraction.text import TfidfVectorizer
@@ -17,6 +19,10 @@ def main():
             ("clf", LogisticRegression(max_iter=1000)),
         ]
     )
+    # MLflow's file store (./mlruns) is in maintenance mode in 3.x and raises on
+    # use; default to a SQLite backend unless the caller set the URI explicitly.
+    if not os.environ.get("MLFLOW_TRACKING_URI"):
+        mlflow.set_tracking_uri("sqlite:///mlflow.db")
     mlflow.set_experiment(config.EXPERIMENT)
     with mlflow.start_run():
         pipe.fit(Xtr, ytr)
